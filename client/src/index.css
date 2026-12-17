@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Samsung Holiday Frosted Alabaster Retail Aesthetic */
+    --surface-bg: #F4F5F7;
+    --surface-bg-end: #ECEEF2;
+    --surface-card: #FFFFFF;
+    --surface-elevated: #F8F9FB;
+    --border-subtle: #E0E2E7;
+    --text-primary: #141414;
+    --text-heading: #1D1D1F;
+    --text-secondary: #4A4A4F;
+    --glow-ice: #DCE8F8;
+    --glow-lavender: #E6DDF5;
+    --glow-pearl: #F6E8EC;
+    --body-font: 'Inter', 'Plus Jakarta Sans', 'Samsung One', -apple-system, BlinkMacSystemFont, sans-serif;
+    --heading-tracking: -0.025em;
+  }
+
+  :root[data-font-style="apple-pro"] {
+    --body-font: 'Inter', 'Plus Jakarta Sans', 'Samsung One', -apple-system, BlinkMacSystemFont, sans-serif;
+    --heading-tracking: -0.025em;
+  }
+
+  :root[data-font-style="innovative-grotesk"] {
+    --body-font: 'Space Grotesk', 'Inter', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: -0.025em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: clamp(14px, 0.35vw + 13px, 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #F4F5F7;
+    color: #141414;
+    font-family: var(--body-font);
+    min-height: 100dvh;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Matte frosted alabaster canvas with wide, ultra-diffused pastel washes & subtle matte grain */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 95% 80% at 8% 8%, rgba(227, 236, 248, 0.85) 0%, transparent 78%),
+      radial-gradient(ellipse 90% 75% at 92% 18%, rgba(234, 226, 246, 0.78) 0%, transparent 76%),
+      radial-gradient(ellipse 100% 80% at 50% 90%, rgba(245, 245, 247, 0.92) 0%, transparent 80%),
+      linear-gradient(180deg, #F5F5F7 0%, #EEF0F5 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: var(--heading-tracking);
+    color: #141414;
+  }
+
+  img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* Typography Hierarchy */
+.whoop-hero-title {
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: #141414;
+}
+
+.whoop-section-title {
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.samsung-lead {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #1D1D1F;
+  max-width: 44ch;
+}
+
+/* Primary / Secondary Pill CTA (Samsung Signature Minimalist Pill) */
+.samsung-pill-cta {
+  border-radius: 9999px;
+  background: transparent;
+  border: 1.5px solid #141414;
+  color: #141414;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 22px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.samsung-pill-cta:hover {
+  background: #141414;
+  color: #FFFFFF;
+}
+
+/* HiDPI / Retina Display Polish */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .whoop-hairline {
+    border-width: 0.75px;
+  }
+}
+
+/* Crisp White Surface Cards with Soft Retail Elevation */
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  box-shadow: 0 12px 32px -12px rgba(20, 20, 20, 0.08);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-panel-hover {
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: #FFFFFF;
+  border-color: #C9CDD6;
+  box-shadow: 0 18px 40px -14px rgba(20, 20, 20, 0.12);
+  transform: translateY(-2px);
+}
+
+.whoop-app-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  box-shadow: 0 16px 40px -16px rgba(20, 20, 20, 0.09);
+}
+
+.whoop-app-subcard {
+  background: #F8F9FB;
+  border: 1px solid #E0E2E7;
+}
+
+/* Hide horizontal scrollbar on carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll-Based Roadmap & Section Reveal Animations */
+.scroll-reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(0.98);
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECEEF2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 20, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 20, 0.38);
+}
+
+.font-mono-telemetry {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
